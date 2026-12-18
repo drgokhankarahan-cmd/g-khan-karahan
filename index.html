@@ -149,6 +149,14 @@ details li.hl{background:color-mix(in srgb,var(--acc) 12%,transparent);border-ra
 .tags a:hover{border-color:var(--acc)}
 @media(max-width:820px){.faq .cols{grid-template-columns:1fr}}
 
+.media .mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.media figure{margin:0;background:var(--deep2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.media img{width:100%;aspect-ratio:1;object-fit:cover}
+.media figcaption{padding:16px 20px 20px}
+.media figcaption small{color:var(--acc);font-weight:600;font-size:13.5px}
+.media figcaption b{display:block;font:700 18px/1.3 "Plus Jakarta Sans",sans-serif;margin:4px 0}
+.media figcaption span{color:var(--mut);font-size:14.5px}
+
 footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
@@ -157,7 +165,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 
 <nav><div class="in">
 <b>Doç. Dr. H. Gökhan Karahan</b>
-<div class="links"><a href="#diyabetik-ayak">Diyabetik ayak</a><a href="#ayak-bilegi">Ayak ve ayak bileği</a><a href="#hasta-rehberi">Hasta rehberi</a><a href="#hakkimda">Hakkımda</a><a href="#akademik-ozet">Akademik</a><a href="#iletisim">İletişim</a></div>
+<div class="links"><a href="#diyabetik-ayak">Diyabetik ayak</a><a href="#ayak-bilegi">Ayak ve ayak bileği</a><a href="#hasta-rehberi">Hasta rehberi</a><a href="#hakkimda">Hakkımda</a><a href="#medya">Medyada</a><a href="#akademik-ozet">Akademik</a><a href="#iletisim">İletişim</a></div>
 <a class="btn pri" href="tel:+905337058977" style="min-height:44px;padding:0 18px">Randevu</a>
 </div></nav>
 
@@ -174,7 +182,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 </div>
 <ul><li>Ayak kurtarma odaklı cerrahi</li><li>EWMA (Avrupa Yara Yönetimi Derneği) üyesi</li><li>EFORT 2019 En İyi Poster</li></ul>
 </div>
-<figure><img class="ph" style="object-position:50% 28%" src="https://diyabetayak.com/wp-content/uploads/2026/10/diyabetayak.com7_.jpeg" alt="Doç. Dr. Hüseyin Gökhan Karahan beyaz önlüğüyle muayenehanesinde"></figure>
+<figure><img class="ph" style="object-position:50% 12%" src="portre.jpg" alt="Doç. Dr. Hüseyin Gökhan Karahan beyaz önlüğüyle muayenehanesinde"></figure>
 </div>
 </header>
 
@@ -322,7 +330,19 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
 </div>
 </section>
 
-<section class="band" id="galeri">
+<section class="band media" id="medya">
+<div class="in">
+<span class="kick">Televizyon programları</span>
+<h2>Medyada</h2>
+<p class="lead">Diyabetik ayak ve Charcot ayağı konularında ulusal kanallarda hastaları bilgilendirdiğim programlar.</p>
+<div class="mg">
+<figure><img src="atv-pazar-sohbeti.jpg" alt="ATV Pazar Sohbeti programı: Diyabetik ayak yaralarında tedavi süreci" loading="lazy"><figcaption><small>ATV · Pazar Sohbeti</small><b>Diyabetik ayak yaralarında tedavi süreci</b><span>8 Eylül Pazar yayını</span></figcaption></figure>
+<figure><img src="tv100-dogrusu-nedir.jpg" alt="tv100 Doğrusu Nedir programı: Diyabet ayak kemiklerini nasıl etkiler, Charcot deformitesi" loading="lazy"><figcaption><small>tv100 · Doğrusu Nedir?</small><b>Diyabet ayak kemiklerini nasıl etkiler? Charcot deformitesi ve tedavisi</b><span>5 Ekim Cumartesi yayını</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="galeri" style="padding-top:0">
 <div class="in">
 <span class="kick">Ameliyathaneden ve muayenehaneden</span>
 <h2>Fotoğraflar</h2>
