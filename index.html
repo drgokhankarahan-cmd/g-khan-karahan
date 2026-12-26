@@ -474,5 +474,68 @@ const ld=document.createElement("script");ld.type="application/ld+json";ld.textC
 const op=function(){const d=location.hash&&document.querySelector(".faq "+location.hash);if(d&&d.tagName=="DETAILS")d.open=true;};addEventListener("hashchange",op);op();
 }
 </script>
+<!-- Üç çizgili mobil menü -->
+<script>
+(function () {
+  const nav = document.querySelector("nav");
+  const bar = nav && nav.querySelector(".in");
+  const links = nav && nav.querySelector(".links");
+  if (!bar || !links || document.getElementById("menu-panel")) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+.menu-btn{display:none;flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.menu-btn .x,.menu-btn[aria-expanded=true] .bars{display:none}
+.menu-btn[aria-expanded=true] .x{display:inline}
+.menu-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#menu-panel{position:absolute;top:100%;right:0;width:min(400px,100%);max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 24px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:0;border-radius:0 0 0 16px;box-shadow:0 16px 32px rgba(0,0,0,.25)}
+#menu-panel[hidden]{display:none}
+#menu-panel a{text-decoration:none;overflow-wrap:anywhere}
+#menu-panel .m-links a{display:block;padding:12px 0;font-size:17px;font-weight:600;border-bottom:1px solid var(--line)}
+#menu-panel .m-title{margin:20px 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+#menu-panel .m-info a{display:block;padding:10px 0;line-height:1.45}
+#menu-panel .m-info small{display:block;font-size:13px;color:var(--mut)}
+#menu-panel .m-cta{display:flex;justify-content:center;margin-top:16px}
+@media(max-width:1100px){.menu-btn{display:inline-flex}nav .in{flex-wrap:nowrap;gap:12px}nav .links{display:none}}
+@media(min-width:1101px){#menu-panel{display:none}}
+@media(max-width:560px){nav .in>.btn{display:none}#menu-panel{width:100%;border-radius:0 0 16px 16px}}`;
+  document.head.append(style);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-btn";
+  btn.setAttribute("aria-label", "Menü");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "menu-panel");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 6h16M4 12h16M4 18h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>';
+  bar.append(btn);
+
+  const panel = document.createElement("div");
+  panel.id = "menu-panel";
+  panel.hidden = true;
+  panel.innerHTML = `<div class="m-links">${links.innerHTML}</div>
+<p class="m-title">Randevu ve iletişim</p>
+<div class="m-info">
+<a href="tel:+905337058977"><small>Telefon</small>0533 705 89 77</a>
+<a href="mailto:dr.gokhan.karahan@gmail.com"><small>E-posta</small>dr.gokhan.karahan@gmail.com</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Ba%C4%9Fdat+Cad.+No%3A229+G%C3%B6ztepe+Kad%C4%B1k%C3%B6y+%C4%B0stanbul"><small>Adres (yol tarifi)</small>Göztepe Mah. Bağdat Cad. No: 229/7, Yenisey Apt. 34730 Kadıköy / İstanbul</a>
+<a href="https://www.instagram.com/doc.dr.gokhankarahan/"><small>Instagram</small>@doc.dr.gokhankarahan</a>
+</div>
+<a class="btn pri m-cta" href="https://wa.me/905337058977">WhatsApp ile randevu</a>`;
+  nav.append(panel);
+
+  const setOpen = function (open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", function () { setOpen(panel.hidden); });
+  panel.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
